@@ -7,10 +7,11 @@
 sdb_search(keyword)
 }
 \arguments{
-\item{keyword}{A non-empty character string specifying the search query.}
+\item{keyword}{An non-empty character string specifying the search query.}
 }
 \value{
-A data frame containing the following columns:
+A data frame with one row per returned dataset and 12 columns listed below.
+An empty result produces a zero-row data frame with the same columns.
 \describe{
 \item{Title}{English dataset title (Chinese title if English is missing).}
 \item{Author}{Semicolon-separated list of author names.}

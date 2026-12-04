@@ -1,14 +1,18 @@
-#' Retrieve Rich Raw Metadata for a ScienceDB Dataset
+#' Retrieve Rich Raw Metadata for a ScienceDB Dataset by DOI
 #'
 #' @description
 #' Queries ScienceDB website by DOI (Digital Object Identifier) to retrieve the
-#' complete raw backend metadata. This includes dataset metrics,
+#' complete backend metadata. This includes dataset metrics,
 #' raw author details, file structures, licenses, and internal identifiers.
+#' By default, the metadata are returned as a cleaned data frame.
+#' Set `raw = TRUE` retrieve all metadata fields in list format. 
 #'
-#' @param doi A character string specifying the DOI.
-#' @param raw Default is false, which returned a cleaned dataframe.
+#' @param doi A character string specifying the DOI  of a dataset.
+#' @param raw Default is false, indicating whether to return raw metadata.
 #'
-#' @returns A nested list containing the full API metadata response.
+#' @returns 
+#' if `raw = FALSE`, a data frame of cleaned dataset metadata.
+#' if `raw = TRUE`, a nested list containing the full API metadata response.
 #'
 #' @importFrom httr2 request req_headers req_url_query req_body_json
 #'             req_perform resp_body_json req_options req_timeout resp_header
@@ -16,10 +20,14 @@
 #'
 #' @examples
 #' \dontrun{
-#' # Fetch complete raw metadata for a dataset
-#' raw_info <- sdb_dive(doi = "10.57760/sciencedb.15594", raw = TRUE)
-#'
-#' # Access raw backend elements
+#' doi <- "10.57760/sciencedb.15594"
+#' 
+#' # Cleaned metadata
+#' info <- sdb_dive(doi)
+#' names(info)
+#' 
+#' # Raw metadata
+#' raw_info <- sdb_dive(doi, raw = TRUE)
 #' id <- raw_info[[1]]$id
 #' access <- raw_info[[1]]$shareStatus
 #' }

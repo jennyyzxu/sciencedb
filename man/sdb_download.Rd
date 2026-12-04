@@ -2,22 +2,34 @@
 % Please edit documentation in R/download.R
 \name{sdb_download}
 \alias{sdb_download}
-\title{Download All Dataset Files to Local Directory by DOI}
+\title{Download All Dataset Files to Temporary Directory by DOI}
 \usage{
 sdb_download(doi)
 }
 \arguments{
-\item{doi}{A character string specifying the DOI.}
+\item{doi}{A character string specifying the DOI of a sciencedb dataset.}
 }
 \value{
 The path to the temporary directory with downloaded files.
-Users should copy any files they want before the ending R session.
+If the dataset has no listed files, the function displays a message
+that returns \code{NULL} invisibly.
 }
 \description{
-Download All Dataset Files to Local Directory by DOI
+Downloads dataset files to a temporary directory. Users should copy any
+files they want to keep to a permanent location before ending R session.
+}
+\details{
+If ScienceDB labels the dataset as restricted or embargoed, the function
+displays a message that notify the users about the status but still
+attempts the downloads. If a download raises an error, the function removes
+temporary directory and contents, including any files already downloaded
+during that call.
 }
 \examples{
 \dontrun{
 sdb_download(doi = "10.57760/sciencedb.15594")
+if (!is.null(download_dir)) {
+  list.files(download_dir, full.names = TRUE)
+}
 }
 }

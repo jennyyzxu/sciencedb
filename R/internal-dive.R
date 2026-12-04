@@ -68,14 +68,24 @@
 
   # Process one author at a time
   authors <- lapply(x, function(author) {
-    organization <- author$organizations[[1]]
+    country <- author$country_name
+    if (length(country) > 0L) {
+      country <- country[[1]]
+    } else {
+      country <- NULL
+    }
+    
+    organization <- NULL
+    if (length(author$organizations) > 0) {
+      organization <- author$organizations[[1]]
+    }
 
     data.frame(
       name_en = .sdb_scalar(author$nameEn),
       name_zh = .sdb_scalar(author$nameZh),
       email = .sdb_scalar(author$email),
       orcid = .sdb_scalar(author$orcId),
-      country = .sdb_scalar(author$country_name[[1]]),
+      country = .sdb_scalar(country),
       affiliation = .sdb_scalar(organization$nameEn)
     )
   })

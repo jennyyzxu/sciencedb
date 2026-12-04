@@ -2,29 +2,36 @@
 % Please edit documentation in R/dive.R
 \name{sdb_dive}
 \alias{sdb_dive}
-\title{Retrieve Rich Raw Metadata for a ScienceDB Dataset}
+\title{Retrieve Rich Raw Metadata for a ScienceDB Dataset by DOI}
 \usage{
 sdb_dive(doi, raw = FALSE)
 }
 \arguments{
-\item{doi}{A character string specifying the DOI.}
+\item{doi}{A character string specifying the DOI  of a dataset.}
 
-\item{raw}{Default is false, which returned a cleaned dataframe.}
+\item{raw}{Default is false, indicating whether to return raw metadata.}
 }
 \value{
-A nested list containing the full API metadata response.
+if \code{raw = FALSE}, a data frame of cleaned dataset metadata.
+if \code{raw = TRUE}, a nested list containing the full API metadata response.
 }
 \description{
 Queries ScienceDB website by DOI (Digital Object Identifier) to retrieve the
-complete raw backend metadata. This includes dataset metrics,
+complete backend metadata. This includes dataset metrics,
 raw author details, file structures, licenses, and internal identifiers.
+By default, the metadata are returned as a cleaned data frame.
+Set \code{raw = TRUE} retrieve all metadata fields in list format.
 }
 \examples{
 \dontrun{
-# Fetch complete raw metadata for a dataset
-raw_info <- sdb_dive(doi = "10.57760/sciencedb.15594", raw = TRUE)
+doi <- "10.57760/sciencedb.15594"
 
-# Access raw backend elements
+# Cleaned metadata
+info <- sdb_dive(doi)
+names(info)
+
+# Raw metadata
+raw_info <- sdb_dive(doi, raw = TRUE)
 id <- raw_info[[1]]$id
 access <- raw_info[[1]]$shareStatus
 }

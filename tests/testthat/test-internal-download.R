@@ -620,87 +620,94 @@ test_that(".sdb_filetree returns error status code", {
 # =========================================================================
 # sdb_rename
 # =========================================================================
-# Happy Path 1: new file, destination does not exist
-test_that(".sdb_rename keeps available file name", {
+# Windows can represent the same local path with either slash direction.
+expect_same_path <- function(actual, expected) {
+  if (.Platform$OS.type == "windows") {
+    actual <- chartr("\\", "/", actual)
+    expected <- chartr("\\", "/", expected)
+  }
+  
+  expect_identical(actual, expected)
+}
+
+# Happy Path 1: The requested filename is available
+test_that(".sdb_rename keeps an available file name", {
   temporary_directory <- withr::local_tempdir()
   destination <- file.path(temporary_directory, "data.csv")
-
+  
   result <- .sdb_rename(destination)
-
-  expect_identical(
-    result,
-    destination
-  )
+  
+  expect_identical(result, destination)
 })
 
-# Happy Path 2: existing file, destination exists
-test_that(".sdb_rename renames duplicate file", {
+# Happy Path 2: The original filename already exists
+test_that(".sdb_rename adds (1) when the original file exists", {
   temporary_directory <- withr::local_tempdir()
   destination <- file.path(temporary_directory, "data.csv")
   file.create(destination)
-
-  result <- .sdb_rename(destination)
-
+  
   expect_message(
-    .sdb_rename(destination),
-    "File already exists."
+    result <- .sdb_rename(destination),
+    "File already exists.",
+    fixed = TRUE
   )
-
-  expect_identical(
+  
+  expect_same_path(
     result,
     file.path(temporary_directory, "data(1).csv")
   )
 })
 
-# Happy Path 3: two existing files, destination exists
-test_that(".sdb_rename renames duplicate file", {
+# Happy Path 3: The original filename and first numbered filename both exist
+test_that(".sdb_rename adds (2) when the first numbered file exists", {
   temporary_directory <- withr::local_tempdir()
-  original_destination <- file.path(temporary_directory, "data.csv")
-  duplicate_destination <- file.path(temporary_directory, "data(1).csv")
-
-  file.create(original_destination)
-  file.create(duplicate_destination)
-
+  destination <- file.path(temporary_directory, "data.csv")
+  first_duplicate <- file.path(temporary_directory, "data(1).csv")
+  file.create(destination, first_duplicate)
+  
   expect_message(
-    result <- .sdb_rename(original_destination),
-    "File already exists\\. Saving as: data\\(2\\)\\.csv"
+    result <- .sdb_rename(destination),
+    "File already exists. Saving as: data(2).csv",
+    fixed = TRUE
   )
-
-  expect_identical(
+  
+  expect_same_path(
     result,
     file.path(temporary_directory, "data(2).csv")
   )
 })
 
-# Happy Path 4: existing file, name without extension (e.g., .csv, .xlsx)
+# Happy Path 4: The filename has no extension
 test_that(".sdb_rename handles file names without extensions", {
   temporary_directory <- withr::local_tempdir()
   destination <- file.path(temporary_directory, "README")
   file.create(destination)
-
+  
   expect_message(
     result <- .sdb_rename(destination),
-    "File already exists\\. Saving as: README\\(1\\)"
+    "File already exists. Saving as: README(1)",
+    fixed = TRUE
   )
-
-  expect_identical(
+  
+  expect_same_path(
     result,
     file.path(temporary_directory, "README(1)")
   )
 })
 
-# Happy Path 5: existing file, name with multiple periods (e.g. final.data.csv)
+# Happy Path 5: The filename contains multiple periods
 test_that(".sdb_rename handles file names with multiple periods", {
   temporary_directory <- withr::local_tempdir()
   destination <- file.path(temporary_directory, "final.data.csv")
   file.create(destination)
-
+  
   expect_message(
     result <- .sdb_rename(destination),
-    "File already exists\\. Saving as: final.data\\(1\\)\\.csv"
+    "File already exists. Saving as: final.data(1).csv",
+    fixed = TRUE
   )
-
-  expect_identical(
+  
+  expect_same_path(
     result,
     file.path(temporary_directory, "final.data(1).csv")
   )

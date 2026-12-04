@@ -4,10 +4,9 @@
 # Happy Path 1: Successfully return cleaned metadata dataframe
 test_that("sdb_dive returns cleaned metadata by default", {
   doi <- "10.57760/sciencedb.28090"
-  mocked_rawinfo <- readRDS(paste0(
-    "~/Documents/sciencedb/tests/testthat",
-    "/fixtures/sdb_dive_mocked_rawinfo.rds"
-  ))
+  mocked_rawinfo <- readRDS(
+    testthat::test_path("fixtures", "sdb_dive_mocked_rawinfo.rds")
+  )
 
   local_mocked_bindings(
     .sdb_cookie = function(user_agent) {
@@ -41,10 +40,9 @@ test_that("sdb_dive returns cleaned metadata by default", {
 # Happy Path 2: Successfully return raw metadata by request
 test_that("sdb_dive returns raw metadata by request", {
   doi <- "10.57760/sciencedb.28090"
-  mocked_rawinfo <- readRDS(paste0(
-    "~/Documents/sciencedb/tests/testthat",
-    "/fixtures/sdb_dive_mocked_rawinfo.rds"
-  ))
+  mocked_rawinfo <- readRDS(
+    testthat::test_path("fixtures", "sdb_dive_mocked_rawinfo.rds")
+  )
 
   local_mocked_bindings(
     .sdb_cookie = function(user_agent) {

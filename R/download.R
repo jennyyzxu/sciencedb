@@ -1,9 +1,23 @@
-#' Download All Dataset Files to Local Directory by DOI
+#' Download All Dataset Files to Temporary Directory by DOI
+#' 
+#' @description
+#' Downloads dataset files to a temporary directory. Users should copy any
+#' files they want to keep to a permanent location before ending R session.
+#' 
 #'
-#' @param doi A character string specifying the DOI.
+#' @param doi A character string specifying the DOI of a sciencedb dataset.
 #'
 #' @returns The path to the temporary directory with downloaded files.
-#' Users should copy any files they want before the ending R session.
+#' If the dataset has no listed files, the function displays a message
+#' that returns `NULL` invisibly.
+#' 
+#' @details
+#' If ScienceDB labels the dataset as restricted or embargoed, the function 
+#' displays a message that notify the users about the status but still 
+#' attempts the downloads. If a download raises an error, the function removes
+#' temporary directory and contents, including any files already downloaded
+#' during that call. 
+#' 
 #'
 #' @importFrom httr2 request req_headers req_url_query req_body_json
 #'             req_perform resp_body_json req_options req_timeout resp_header
@@ -12,6 +26,9 @@
 #' @examples
 #' \dontrun{
 #' sdb_download(doi = "10.57760/sciencedb.15594")
+#' if (!is.null(download_dir)) {
+#'   list.files(download_dir, full.names = TRUE)
+#' }
 #' }
 
 sdb_download <- function(doi) {

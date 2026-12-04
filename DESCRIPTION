@@ -1,10 +1,11 @@
 Package: sciencedb
-Title: Search, Inspect, and Download Data from ScienceDB
-Version: 0.0.0.9000
+Title: Search, Inspect, and Download Datasets from 'ScienceDB'
+Version: 0.0.1
 Depends: R (>= 4.1.0)
 Authors@R: 
-    person("Jenny", "Xu", , "jennyyzxu@gmail.com", role = c("aut", "cre"))
-Description: Programmatic interface for ScienceDB (<https://www.scidb.cn/>). Provides functions to search dataset metadata, inspect raw JSON records, and download dataset files directly into local environments.
+    c(person("Jenny", "Xu", , "jennyyzxu@gmail.com", role = c("aut", "cre", "cph")),
+    person("Christopher", "Smith", role = "aut"))
+Description: Programmatic interface for ScienceDB (<https://www.scidb.cn/>). Users can search datasets by keyword, retrieve dataset metadata by digital object identifier (DOI) as a data frame or a raw record, and download dataset files to a temporary directory.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

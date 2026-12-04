@@ -5,9 +5,11 @@
 #' using internal query endpoints.
 #' It returns a cleaned and structured data frame of dataset metadata.
 #'
-#' @param keyword A non-empty character string specifying the search query.
+#' @param keyword An non-empty character string specifying the search query.
 #'
-#' @returns A data frame containing the following columns:
+#' @returns 
+#' A data frame with one row per returned dataset and 12 columns listed below. 
+#' An empty result produces a zero-row data frame with the same columns. 
 #' \describe{
 #'   \item{Title}{English dataset title (Chinese title if English is missing).}
 #'   \item{Author}{Semicolon-separated list of author names.}

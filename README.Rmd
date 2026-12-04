@@ -38,6 +38,16 @@ environment with smart file management.
 
 ## Installation
 
+### Stable Version
+
+You can install the stable version of sciencedb from CRAN with:
+
+```r 
+install.packages("sciencedb")
+```
+
+### Development Version
+
 You can install the development version of sciencedb from
 [GitHub](https://github.com/) with:
 
@@ -94,25 +104,41 @@ head(results)
     hierarchies, and version details:
 
 ```{r}
-# Retreive full metadata and file information for a specific dataset
-info <- sdb_dive(doi = "10.57760/sciencedb.o00115.00098")
+# Retreive cleaned data frame of metainfo
+doi <- "10.57760/sciencedb.o00115.00098"
+info <- sdb_dive(doi)
 
-# Preview dataset-relevant research paper
-info[[1]]$papers
+if (nrow(info) > 0) {
+  first_record <- info[1, , drop = FALSE]
+  metadata <- data.frame(
+    field = names(first_record),
+    value = vapply(first_record, as.character, character(1)),
+    row.names = NULL
+  )
+  metadata}
+
+# Retrieve raw metainfo
+raw_info <- sdb_dive(doi, raw = TRUE)
+access <- raw_info[[1]]$shareStatus
 ```
 
 3.  **Download Files**
 
-    Use `sdb_download()` to download dataset files to your local
-    directory. The function automatically rename files (e.g.,
+    Use `sdb_download()` to download dataset files to a temporary
+    directory. Copy any files you want to keep before ending your R     session. If ScienceDB lists no files, the function returns          `NULL` invisibly. The function automatically rename files (e.g.,
     data(1).csv) if duplicates exist:
 
-```{r}
+```{r, eval=FALSE}
 # Download all files into a local folder
-sdb_download(
-  doi = "10.57760/sciencedb.o00115.00098",
-  user_path = "~/Desktop"
-)
-```
+# Reason 1: sandbox without internet
+# Reason 2: write files in isolated environment
 
-# Translater helper
+# solution: not run
+temp_dir <- sdb_download(
+  doi = "10.57760/sciencedb.o00115.00098"
+)
+
+if (!is.null(temp_dir)) {
+  list.files(temp_dir, full.names = TRUE)
+}
+```

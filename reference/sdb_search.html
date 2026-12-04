@@ -11,7 +11,7 @@ It returns a cleaned and structured data frame of dataset metadata."></head><bod
 
     <a class="navbar-brand me-2" href="../index.html">sciencedb</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -53,12 +53,13 @@ It returns a cleaned and structured data frame of dataset metadata.</p>
 
 
 <dl><dt id="arg-keyword">keyword<a class="anchor" aria-label="anchor" href="#arg-keyword"></a></dt>
-<dd><p>A non-empty character string specifying the search query.</p></dd>
+<dd><p>An non-empty character string specifying the search query.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A data frame containing the following columns:</p><dl><dt>Title</dt>
+    <p>A data frame with one row per returned dataset and 12 columns listed below.
+An empty result produces a zero-row data frame with the same columns.</p><dl><dt>Title</dt>
 <dd><p>English dataset title (Chinese title if English is missing).</p></dd>
 
 <dt>Author</dt>
@@ -109,7 +110,7 @@ It returns a cleaned and structured data frame of dataset metadata.</p>
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Jenny Xu.</p>
+  <p>Developed by Jenny Xu, Christopher Smith.</p>
 </div>
 
 <div class="pkgdown-footer-right">

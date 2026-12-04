@@ -14,11 +14,13 @@ sdb_search(keyword)
 
 - keyword:
 
-  A non-empty character string specifying the search query.
+  An non-empty character string specifying the search query.
 
 ## Value
 
-A data frame containing the following columns:
+A data frame with one row per returned dataset and 12 columns listed
+below. An empty result produces a zero-row data frame with the same
+columns.
 
 - Title:
 
